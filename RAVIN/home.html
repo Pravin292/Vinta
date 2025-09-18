@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VINTA Home</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background-color: #000;
+            color: #fff;
+        }
+
+        /* Luxury Navbar Styling */
+        .navbar-custom {
+            background: linear-gradient(135deg, #0d0d0d, #2e2e2e, #0d0d0d);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7);
+            animation: gradientShift 8s ease infinite;
+            background-size: 400% 400%;
+            padding: 6px 20px;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .navbar-brand {
+            font-size: 2rem;
+            font-weight: bold;
+            letter-spacing: 4px;
+            background: linear-gradient(90deg, #ffffff 0%, #d4af37 50%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.4), 0 0 20px rgba(212, 175, 55, 0.3), 0 0 30px rgba(255, 255, 255, 0.2), 0 0 40px rgba(212, 175, 55, 0.1);
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.1);
+        }
+
+        /* Icon Buttons */
+        .icon-btn {
+            color: #f5f5f5;
+            font-size: 1.3rem;
+            margin-left: 12px;
+            transition: 0.3s;
+        }
+
+        .icon-btn:hover {
+            transform: translateY(-3px) scale(1.2);
+            color: #d4af37;
+        }
+
+        .icon-btn .badge {
+            font-size: 0.65rem;
+            position: absolute;
+            top: -6px;
+            right: -8px;
+            background: linear-gradient(135deg, #e0e0e0, #b0b0b0);
+            color: black;
+        }
+
+        /* Menu Styling */
+        .custom-menu {
+            display: flex;
+            list-style: none;
+            gap: 18px;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+            color: #fff;
+        }
+
+        .custom-menu a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .custom-menu a:hover {
+            color: #d4af37;
+        }
+
+        /* Gender toggle */
+        .custom-menu .gender-toggle {
+            width: 100%;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .custom-menu .gender-toggle a {
+            font-weight: 600;
+            padding: 0 6px;
+        }
+
+        .custom-menu .gender-toggle a:hover {
+            color: #d4af37;
+        }
+
+        /* Hero Slider Styling */
+        .hero-slider {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+        }
+
+        .hero-slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.25);
+        }
+
+        .dots {
+            position: absolute;
+            bottom: 15px;
+            width: 100%;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            margin: 0 6px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .dot.active {
+            background: #d4af37;
+        }
+
+        /* ====== Upgraded Product Section ====== */
+        .product-section {
+            padding: 60px 30px;
+            background: #f8f9fa;
+            color: #000;
+        }
+
+        .filter-sidebar {
+            background: #fff;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card {
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            background: #fff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Quick View */
+        .quick-view {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .product-card:hover .quick-view {
+            opacity: 1;
+        }
+
+        .quick-view button {
+            background: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Wishlist */
+        .wishlist {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 20px;
+            color: #bbb;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .wishlist.active {
+            color: red;
+        }
+
+        /* Discount Badge */
+        .discount-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: crimson;
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* Stars */
+        .stars i {
+            color: gold;
+            margin-right: 2px;
+        }
+        
+    </style>
+</head>
+<body>  
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+        <div class="container-fluid d-flex justify-content-between align-items-center">
+            <div>
+                <a href="search.html" class="icon-btn"><i class="fas fa-search"></i></a>
+            </div>
+            <div class="d-flex flex-column align-items-center">
+                <a class="navbar-brand" href="#"><i>VINTA</i></a>
+                <ul class="custom-menu mt-2">
+                    <li class="dropdown">
+                        <a href="#">JEWELLERY</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#">Necklaces</a></li>
+                            <li><a href="#">Rings</a></li>
+                            <li><a href="#">Earrings</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">SUNGLASSES</a></li>
+                    <li><a href="#">FRESH DROPS</a></li>
+                    <li><a href="#">GIFT BOXES</a></li>
+                    <li><a href="#">CURATED COMBOS</a></li>
+                    <li class="dropdown">
+                        <a href="#">SHOP BY MOOD</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#">Happy</a></li>
+                            <li><a href="#">Romantic</a></li>
+                            <li><a href="#">Trendy</a></li>
+                        </ul>
+                    </li>
+                    <li class="gender-toggle">
+                        <a href="home.html" onclick="showWomen()">WOMEN</a> | <a href="men.html" onclick="showMen()">MEN</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="d-flex align-items-center">
+                <a href="signup.html" class="icon-btn"><i class="fas fa-user"></i></a>
+                <a href="cart.html" class="icon-btn"><i class="fas fa-shopping-cart"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- WOMEN Slider -->
+    <div id="women-slider" class="hero-slider">
+        <img src="image copy 2.png" class="hero-slide active" alt="Stylish Women 1">
+        <img src="https://images.pexels.com/photos/2268404/pexels-photo-2268404.jpeg?auto=compress&cs=tinysrgb&w=1600" class="hero-slide" alt="Stylish Women 2">
+        <img src="https://images.pexels.com/photos/1050312/pexels-photo-1050312.jpeg?auto=compress&cs=tinysrgb&w=1600" class="hero-slide" alt="Accessory 1">
+        <img src="https://images.pexels.com/photos/230290/pexels-photo-230290.jpeg" class="hero-slide" alt="Accessory 2">
+        <img src="https://images.pexels.com/photos/1454171/pexels-photo-1454171.jpeg?auto=compress&cs=tinysrgb&w=1600" class="hero-slide" alt="Stylish Women 3">
+        <img src="https://images.pexels.com/photos/1454172/pexels-photo-1454172.jpeg?auto=compress&cs=tinysrgb&w=1600" class="hero-slide" alt="Watches Banner">
+        <div class="overlay"></div>
+        <div class="dots"></div>
+    </div>
+
+    <!-- MEN Slider -->
+    <div id="men-slider" class="hero-slider" style="display:none;">
+        <img src="https://images.pexels.com/photos/6019185/pexels-photo-6019185.jpeg" class="hero-slide" alt="Men 1">
+        <img src="https://images.pexels.com/photos/6502493/pexels-photo-6502493.jpeg" class="hero-slide" alt="Men 2">
+        <img src="https://images.pexels.com/photos/2123061/pexels-photo-2123061.jpeg" class="hero-slide" alt="Men 3">
+        <img src="https://images.pexels.com/photos/29693658/pexels-photo-29693658.jpeg" class="hero-slide active" alt="Men 4">
+        <div class="overlay"></div>
+        <div class="dots"></div>
+    </div>
+
+    <!-- ====== New & Now at Salty ====== -->
+<section class="product-section">
+  <div class="container">
+    <h2 class="text-center mb-5">New & Now At VINTA</h2>
+    <div class="row g-4">
+      <!-- Product 1 -->
+      <div class="col-md-3">
+        <div class="product-card">
+          <img src="image copy 8.png" alt="New 1">
+          <div class="p-3 text-center">
+            <h6>Coastal Serenity Necklace</h6>
+            <p><b>₹999</b></p>
+            <button class="btn btn-dark btn-sm add-to-cart">Add to Cart</button>
+          
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="col-md-3">
+        <div class="product-card">
+          <img src="https://salty.co.in/cdn/shop/files/SF-0004-WH-BK_main.jpg?v=1754923749" alt="New 2">
+          <div class="p-3 text-center">
+            <h6>Scarves</h6>
+            <p><b>₹799</b></p>
+            <button class="btn btn-dark btn-sm add-to-cart">Add to Cart</button>
+            
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="col-md-3">
+        <div class="product-card">
+          <img src="image copy 12.png" alt="New 3">
+          <div class="p-3 text-center">
+            <h6>Rossy Tenis Ring</h6>
+            <p><b>₹549</b></p>
+            <button class="btn btn-dark btn-sm add-to-cart">Add to Cart</button>
+            
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="col-md-3">
+        <div class="product-card">
+          <img src="image copy 13.png" alt="New 4">
+          <div class="p-3 text-center">
+            <h6>Evil eye Bracelet</h6>
+            <p><b>₹699</b></p>
+            <button class="btn btn-dark btn-sm add-to-cart">Add to Cart</button>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== Another Product Section ====== -->
+<section class="product-section">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-12">
+        <div class="row g-4 justify-content-center">
+          <!-- Product 1 -->
+          <div class="col-md-3 col-sm-6">
+            <div class="product-card">
+              <img src="https://salty.co.in/cdn/shop/files/Salty-6080167_5ament.jpg?v=1755871453" alt="Pendant">
+
+              <div class="p-3 text-center">
+                <h6>Midnight Hair Pin</h6>
+                <p><b>₹449</b> <del>₹750</del></p>
+                <button class="btn btn-dark btn-sm add-to-cart">Add to Cart</button>
+                
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 2 -->
+          <div class="col-md-3 col-sm-6">
+            <div class="product-card">
+              <span class="discount-badge">20% OFF</span>
+              <img src="https://salty.co.in/cdn/shop/files/SG0001-BK-BK_model.jpg?v=1754301800" alt="Chain">
+  
+              <div class="p-3 text-center">
+                <h6>Vera Volt Sunglasses</h6>
+                <p><b>₹649</b> <del>₹980</del></p>
+                <button class="btn btn-dark btn-sm add-to-cart">Add to Cart</button>
+                
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 3 -->
+          <div class="col-md-3 col-sm-6">
+            <div class="product-card">
+              <span class="discount-badge">10% OFF</span>
+              <img src="https://salty.co.in/cdn/shop/files/C-BG-0027-BR_Main_20_282_29.jpg?v=1753973786&width=1000" alt="Chain">
+              <div class="p-3 text-center">
+                <h6>Bag Charm</h6>
+                <p><b>₹549</b> <del>₹830</del></p>
+                <button class="btn btn-dark btn-sm add-to-cart">Add to Cart</button>
+                
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 4 -->
+          <div class="col-md-3 col-sm-6">
+            <div class="product-card">
+        
+              <img src="https://salty.co.in/cdn/shop/files/WT-S-0037-S-PK-ML_Model.jpg?v=1755694164&width=1000" alt="Pendant">
+           
+              <div class="p-3 text-center">
+                <h6>Watches</h6>
+                <p><b>₹449</b> <del>₹750</del></p>
+                <button class="btn btn-dark btn-sm add-to-cart">Add to Cart</button>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  
+      <!-- ====== Gift Hampers ====== -->
+      <section class="product-section">
+          <div class="container">
+              <h2 class="text-center mb-5">Gift Hampers</h2>
+              <div class="row g-4">
+                  <div class="col-md-4">
+                      <div class="product-card">
+                          <img src="https://salty.co.in/cdn/shop/files/Salty-3260368_2233462f-6ecb-4a1a-af0c-dc8b7018f233.jpg?v=1751918717" alt="Hamper 1">
+                     
+                          <div class="p-3">
+                              <h6>Radiant Rose-Gold Love Box For Her</h6>
+                              <p><b>₹1599</b></p>
+                              <button class="btn btn-dark btn-sm add-to-cart">Add to Cart</button>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="col-md-4">
+                      <div class="product-card">
+                          <img src="https://salty.co.in/cdn/shop/files/Jewellery_20Gift_20Box.jpg?v=1751918923" alt="Hamper 2">
+                       
+                          <div class="p-3">
+                              <h6>The Bride Tribe Jewellery Gift Box</h6>
+                              <p><b>₹2499</b></p>
+                              <button class="btn btn-dark btn-sm add-to-cart">Add to Cart</button>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="col-md-4">
+                      <div class="product-card">
+                          <img src="https://salty.co.in/cdn/shop/files/Salty-5376189_201.png?v=1751902552" alt="Hamper 3">
+              
+                          <div class="p-3">
+                              <h6>Timeless Mom's Gift Box</h6>
+                              <p><b>₹1999</b></p>
+                              <button class="btn btn-dark btn-sm add-to-cart">Add to Cart</button>
+                          </div>
+                      </div>
+                    
+                  </div>
+              </div>
+          </div>
+      </section>
+  
+      <!-- ====== You Blinked, We Dropped New Stuff! ====== -->
+      <section class="product-section">
+          <div class="container">
+              <h2 class="text-center mb-5">You Blinked, We Dropped New Stuff!</h2>
+              <div class="row g-4">
+                  <div class="col-md-3">
+                      <div class="product-card">
+                          <img src="https://salty.co.in/cdn/shop/files/C-BG-0044-G-GR_main_20_281_29_0c0323ed-a983-46bd-b7fd-c9c16f2e514e.jpg" alt="Drop 1">
+                          
+                          <div class="p-3">
+                              <h6>Watermelon Gold Bag Charm</h6>
+                              <p><b>₹499</b></p>
+                              <button class="btn btn-dark btn-sm add-to-cart">Add to Cart</button>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="col-md-3">
+                      <div class="product-card">
+                          <img src="https://salty.co.in/cdn/shop/files/WT-S-0033-RD-RD_Model.jpg" alt="Drop 2">
+
+                          <div class="p-3">
+                              <h6>Wine Classic Leather Strap Analog Watch</h6>
+                              <p><b>₹899</b></p>
+                              <button class="btn btn-dark btn-sm add-to-cart">Add to Cart</button>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="col-md-3">
+                      <div class="product-card">
+                          <img src="https://salty.co.in/cdn/shop/files/20388779-01-TP-XL_zn34hr.jpg" alt="Drop 3">
+           
+                          <div class="p-3">
+                              <h6>Ribbon Babe Pink Cap</h6>
+                              <p><b>₹749</b></p>
+                              <button class="btn btn-dark btn-sm add-to-cart">Add to Cart</button>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="col-md-3">
+                      <div class="product-card">
+                          <img src="https://salty.co.in/cdn/shop/files/NS14208-G-personalize_MAIN_20IMAGE_20_282_29.jpg" alt="Drop 4">
+
+                          <div class="p-3">
+                              <h6>Round Memories Necklace</h6>
+                              <p><b>₹649</b></p>
+                              <button class="btn btn-dark btn-sm add-to-cart">Add to Cart</button>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </section>
+  
+      <!-- ====== Curated Collections ====== -->
+      <section class="product-section">
+          <div class="container">
+              <h2 class="text-center mb-5">Curated Collections</h2>
+              <div class="row g-4">
+                  <div class="col-md-6">
+                      <div class="product-card">
+                          <img src="https://salty.co.in/cdn/shop/files/office-siren-m.jpg" alt="Collection 1">
+                          <div class="quick-view"><button>Quick View</button></div>
+                          <div class="p-3">
+                              <h6>OFFICE SIREN</h6>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="col-md-6">
+                      <div class="product-card">
+                          <img src="https://salty.co.in/cdn/shop/files/covered-in-chrome-m.jpg" alt="Collection 2">
+                          <div class="quick-view"><button>Quick View</button></div>
+                          <div class="p-3">
+                              <h6>IN CHROME</h6>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </section>
+  <!-- About Us Section -->
+<section id="about-us" class="py-5" style="background:#111; color:#eee; text-align:center;">
+  <div class="container">
+    <h2 style="color:#d4af37; font-weight:700; margin-bottom:20px;">About Us</h2>
+    <p style="max-width:800px; margin:auto; line-height:1.8; font-size:1.1rem;">
+      Welcome to <span style="color:#d4af37;">VINTA</span>, where timeless elegance meets modern design.  
+      We craft premium accessories and fashion pieces to complement your lifestyle.  
+      Our vision is to bring luxury and exclusivity to everyone, while ensuring 
+      quality, craftsmanship, and sophistication remain at the heart of everything we do.
+    </p>
+  </div>
+</section>
+
+<!-- Footer Section -->
+<footer style="background:#000; color:#ccc; padding:40px 0; font-size:0.95rem;">
+  <div class="container">
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between;">
+
+      <!-- Column 1 -->
+      <div style="flex:1; min-width:200px; margin:10px;">
+        <h5 style="color:#d4af37; margin-bottom:15px;">Quick Links</h5>
+        <ul style="list-style:none; padding:0;">
+          <li><a href="#about-us" style="color:#ccc; text-decoration:none;">About Us</a></li>
+          <li><a href="#" style="color:#ccc; text-decoration:none;">Shop</a></li>
+          <li><a href="#" style="color:#ccc; text-decoration:none;">Men</a></li>
+          <li><a href="#" style="color:#ccc; text-decoration:none;">Women</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 2 -->
+      <div style="flex:1; min-width:200px; margin:10px;">
+        <h5 style="color:#d4af37; margin-bottom:15px;">Customer Care</h5>
+        <ul style="list-style:none; padding:0;">
+          <li><a href="#" style="color:#ccc; text-decoration:none;">FAQ</a></li>
+          <li><a href="#" style="color:#ccc; text-decoration:none;">Returns</a></li>
+          <li><a href="#" style="color:#ccc; text-decoration:none;">Shipping</a></li>
+          <li><a href="#" style="color:#ccc; text-decoration:none;">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3 -->
+      <div style="flex:1; min-width:200px; margin:10px;">
+        <h5 style="color:#d4af37; margin-bottom:15px;">Follow Us</h5>
+        <a href="#" style="color:#ccc; margin-right:10px;"><i class="fab fa-facebook"></i></a>
+        <a href="#" style="color:#ccc; margin-right:10px;"><i class="fab fa-instagram"></i></a>
+        <a href="#" style="color:#ccc; margin-right:10px;"><i class="fab fa-twitter"></i></a>
+        <a href="#" style="color:#ccc; margin-right:10px;"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <hr style="border-color:#444; margin:30px 0;">
+
+    <p style="text-align:center; color:#777; margin:0;">
+      © 2025 <span style="color:#d4af37;">VINTA</span>. All Rights Reserved.
+    </p>
+  </div>
+</footer>
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function initSlider(sliderId) {
+            const slider = document.getElementById(sliderId);
+            const slides = slider.querySelectorAll('.hero-slide');
+            const dotsContainer = slider.querySelector('.dots');
+            let currentIndex = 0;
+
+            dotsContainer.innerHTML = "";
+            slides.forEach((_, i) => {
+                const dot = document.createElement("span");
+                dot.classList.add("dot");
+                if (i === 0) dot.classList.add("active");
+                dot.addEventListener("click", () => showSlide(i));
+                dotsContainer.appendChild(dot);
+            });
+
+            const dots = dotsContainer.querySelectorAll(".dot");
+
+            function showSlide(index) {
+                slides.forEach((s, i) => s.classList.toggle("active", i === index));
+                dots.forEach((d, i) => d.classList.toggle("active", i === index));
+                currentIndex = index;
+            }
+
+            function nextSlide() {
+                currentIndex = (currentIndex + 1) % slides.length;
+                showSlide(currentIndex);
+            }
+
+            setInterval(nextSlide, 5000);
+        }
+
+        function showWomen() {
+            document.getElementById("women-slider").style.display = "block";
+            document.getElementById("men-slider").style.display = "none";
+        }
+
+        function showMen() {
+            document.getElementById("women-slider").style.display = "none";
+            document.getElementById("men-slider").style.display = "block";
+        }
+
+        initSlider("women-slider");
+        initSlider("men-slider");
+
+        // Wishlist toggle
+        
+    </script>
+     <script>
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+          button.addEventListener('click', function () {
+            const product = this.closest('.product-card');
+            const name = product.querySelector('h6').innerText;
+            const price = product.querySelector('p b').innerText;
+            const image = product.querySelector('img').src;
+      
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+              existing.quantity += 1;
+            } else {
+              cart.push({ name, price, image, quantity: 1 });
+            }
+      
+            localStorage.setItem('cart', JSON.stringify(cart));
+      
+            // ✅ Redirect to your cart page
+            window.location.href = "cart.html";
+          });
+        });
+      </script>
+      
+      
+      
+    </body>
+</html>

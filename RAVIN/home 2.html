@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VINTA Home</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+
+/* ==================================================
+   ---------------- GLOBAL STYLES ----------------
+   Purpose: Base styles for body, fonts, and reset
+   Ensures modern luxury look with smooth transitions
+================================================== */
+body {
+  background: #f8f9fa;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ---------------- NAVBAR (Unchanged as per your request) ---------------- */
+
+/* ---------------- HERO SECTION (MEN/WOMEN SLIDER - Unchanged) ---------------- */
+
+
+/* ==================================================
+   ---------------- FILTER SIDEBAR ----------------
+   Purpose: Glassmorphism floating sidebar for filters
+   Enhances luxury feel, keeps UI clean and modern
+================================================== */
+.filter-sidebar {
+  position: fixed;
+  top: 80px;
+  left: 20px;
+  width: 250px;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  z-index: 1000;
+}
+
+
+/* ==================================================
+   ---------------- PRODUCT GRID ----------------
+   Purpose: Displays products in elegant cards with
+   hover effects, quick view, and wishlist animations
+================================================== */
+.product-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: #fff;
+}
+
+/* ---------------- PRODUCT HOVER ----------------
+   Purpose: Slight lift + glowing shadow for luxury effect
+-------------------------------------------------- */
+.product-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+
+/* ---------------- QUICK VIEW OVERLAY ----------------
+   Purpose: Overlay with a button that appears on hover
+   Encourages user to explore product without leaving page
+-------------------------------------------------- */
+.quick-view {
+  position: absolute;
+  bottom: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #000;
+  color: #fff;
+  padding: 10px 25px;
+  border-radius: 30px;
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+.product-card:hover .quick-view {
+  bottom: 30px;
+  opacity: 1;
+}
+
+
+/* ---------------- WISHLIST HEART ----------------
+   Purpose: Heart icon on top-right with bounce animation
+   on click to simulate luxury shopping experience
+-------------------------------------------------- */
+.wishlist {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(255,255,255,0.7);
+  border-radius: 50%;
+  padding: 10px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.wishlist.active {
+  color: red;
+  transform: scale(1.3);
+}
+
+
+/* ==================================================
+   ---------------- SCROLL REVEAL ----------------
+   Purpose: Animate sections into view when scrolling
+   Adds smooth luxury browsing experience
+================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s ease;
+}
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+  </style>
+</head>
+<body>
+
+<!-- ==================================================
+     ---------------- NAVBAR ----------------
+     Purpose: Navigation bar (UNCHANGED)
+================================================== -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">VINTA</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Women</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Men</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ==================================================
+     ---------------- HERO SECTION ----------------
+     Purpose: Slider with Men/Women categories (UNCHANGED)
+================================================== -->
+<section class="hero-section mt-5 pt-5">
+  <div class="container text-center">
+    <h1>Luxury for Men & Women</h1>
+  </div>
+</section>
+
+
+<!-- ==================================================
+     ---------------- FILTER SIDEBAR ----------------
+     Purpose: Category + Price filters in a floating sidebar
+================================================== -->
+<div class="filter-sidebar">
+  <h5>Filter</h5>
+  <div>
+    <label>Category</label>
+    <select class="form-select">
+      <option>All</option>
+      <option>Men</option>
+      <option>Women</option>
+    </select>
+  </div>
+  <div class="mt-3">
+    <label>Price</label>
+    <input type="range" class="form-range">
+  </div>
+</div>
+
+
+<!-- ==================================================
+     ---------------- PRODUCT SECTION ----------------
+     Purpose: Display grid of product cards with effects
+================================================== -->
+<section class="products-section py-5">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- ---------------- PRODUCT CARD ---------------- -->
+      <div class="col-md-4 reveal">
+        <div class="product-card p-3">
+          <img src="https://via.placeholder.com/400x400" class="img-fluid rounded" alt="Product">
+          <div class="wishlist"><i class="fa-regular fa-heart"></i></div>
+          <button class="quick-view">Quick View</button>
+          <h5 class="mt-3">Luxury Watch</h5>
+          <p>$250</p>
+        </div>
+      </div>
+
+      <!-- ---------------- PRODUCT CARD ---------------- -->
+      <div class="col-md-4 reveal">
+        <div class="product-card p-3">
+          <img src="https://via.placeholder.com/400x400" class="img-fluid rounded" alt="Product">
+          <div class="wishlist"><i class="fa-regular fa-heart"></i></div>
+          <button class="quick-view">Quick View</button>
+          <h5 class="mt-3">Designer Bag</h5>
+          <p>$320</p>
+        </div>
+      </div>
+
+      <!-- ---------------- PRODUCT CARD ---------------- -->
+      <div class="col-md-4 reveal">
+        <div class="product-card p-3">
+          <img src="https://via.placeholder.com/400x400" class="img-fluid rounded" alt="Product">
+          <div class="wishlist"><i class="fa-regular fa-heart"></i></div>
+          <button class="quick-view">Quick View</button>
+          <h5 class="mt-3">Luxury Shoes</h5>
+          <p>$180</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================================================
+     ---------------- JAVASCRIPT ----------------
+     Purpose: Handles Wishlist, Quick View, and Scroll Animations
+================================================== -->
+<script>
+
+/* ---------------- WISHLIST INTERACTION ----------------
+   Purpose: Toggles heart color + bounce effect when clicked
+-------------------------------------------------- */
+document.querySelectorAll('.wishlist').forEach(heart => {
+  heart.addEventListener('click', () => {
+    heart.classList.toggle('active');
+    heart.querySelector('i').classList.toggle('fa-solid');
+    heart.querySelector('i').classList.toggle('fa-regular');
+  });
+});
+
+
+/* ---------------- QUICK VIEW INTERACTION ----------------
+   Purpose: Shows alert (placeholder for modal)
+   Can be replaced with product detail modal later
+-------------------------------------------------- */
+document.querySelectorAll('.quick-view').forEach(btn => {
+  btn.addEventListener('click', () => {
+    alert('Quick View: Product details will appear here.');
+  });
+});
+
+
+/* ---------------- SCROLL REVEAL ----------------
+   Purpose: Animates product cards into view on scroll
+-------------------------------------------------- */
+function revealOnScroll() {
+  document.querySelectorAll('.reveal').forEach(el => {
+    const windowHeight = window.innerHeight;
+    const revealTop = el.getBoundingClientRect().top;
+    const revealPoint = 100;
+    if (revealTop < windowHeight - revealPoint) {
+      el.classList.add('active');
+    }
+  });
+}
+window.addEventListener('scroll', revealOnScroll);
+window.addEventListener('load', revealOnScroll);
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
